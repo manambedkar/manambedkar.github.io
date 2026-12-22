@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manasi Ambedkar | Data Engineering and Applied AI</title>
+<meta name="description" content="Manasi Ambedkar, Data Science at UW-Madison (May 2027). Data engineering intern at West Bend Insurance. Streaming pipelines, data quality, and applied AI.">
+<meta property="og:title" content="Manasi Ambedkar | Data Engineering and Applied AI">
+<meta property="og:description" content="I build data pipelines and make sure the numbers in them can be trusted. Open to full-time roles starting summer 2027.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 32V14a12 12 0 0 1 24 0v18z' fill='%23B07F86'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!--
+  BEFORE YOU PUBLISH (upload these next to index.html in the repo)
+  1. me.jpg       your photo, portrait, roughly 4:5. Until it exists, the arch shows your initial.
+  2. resume.pdf   your updated resume.
+  3. AI platform: the repo is empty. Push the code, then add the link where the TODO comment says.
+-->
+
+<style>
+  /* ============ Design system ============
+     One typeface (Figtree), one type scale, one spacing scale, two radii.
+     Color: beige ground, slate ink, muted blue for action, dusky rose for emphasis. */
+  :root {
+    --sand: #F2ECE4;
+    --sand-2: #E8DFD4;
+    --paper: #FBF8F4;
+    --ink: #2D3343;
+    --ink-2: #5E6475;
+    --blue: #3F5B78;
+    --blue-tint: #E2E8EE;
+    --rose: #A26E77;
+    --rose-tint: #EBDAD8;
+    --rule: #D8CEC2;
+
+    /* type scale, ratio 1.25 from 17px */
+    --t-sm: 0.875rem;
+    --t-base: 1.0625rem;
+    --t-md: 1.3125rem;
+    --t-lg: 1.625rem;
+    --t-xl: 2.25rem;
+    --t-2xl: clamp(2.75rem, 6vw, 4rem);
+
+    /* spacing scale */
+    --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem; --s5: 1.5rem;
+    --s6: 2rem; --s7: 3rem; --s8: 4rem; --s9: 6rem;
+
+    --r-sm: 4px;   /* buttons, tags */
+    --r-md: 10px;  /* panels */
+    --nav-h: 4rem;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + var(--s4)); scrollbar-color: var(--rule) var(--sand); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { margin: 0; background: var(--sand); color: var(--ink); font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-size: var(--t-base); line-height: 1.6; }
+  ::selection { background: var(--rose-tint); color: var(--ink); }
+  img { max-width: 100%; display: block; }
+  a { color: var(--blue); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: var(--s2) var(--s4); z-index: 20; }
+  .skip:focus { left: var(--s4); top: var(--s4); }
+
+  h1, h2, h3, h4 { margin: 0; line-height: 1.2; letter-spacing: -0.01em; }
+  h1 { font-size: var(--t-2xl); font-weight: 700; line-height: 1.05; letter-spacing: -0.025em; }
+  h2 { font-size: var(--t-xl); font-weight: 700; letter-spacing: -0.02em; }
+  h3 { font-size: var(--t-lg); font-weight: 600; }
+  h4 { font-size: var(--t-base); font-weight: 600; }
+  p { margin: 0 0 var(--s4); }
+  ul { margin: 0; padding-left: 1.2rem; }
+  li { margin-bottom: var(--s2); }
+  li::marker { color: var(--rose); }
+  code { font-size: 0.92em; background: var(--sand-2); padding: 0.05em 0.35em; border-radius: var(--r-sm); }
+
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 var(--s5); }
+  .measure { max-width: 40rem; }
+  .muted { color: var(--ink-2); }
+  .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+  .btn { display: inline-block; padding: var(--s3) var(--s5); border-radius: var(--r-sm); border: 1.5px solid var(--ink); color: var(--ink); background: transparent; text-decoration: none; font: inherit; font-weight: 600; font-size: 0.95rem; line-height: 1.2; cursor: pointer; }
+  .btn:hover { background: var(--ink); color: var(--sand); }
+  .btn.solid { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.solid:hover { background: var(--ink); border-color: var(--ink); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--s3); list-style: none; padding: 0; margin: 0; }
+  .row li { margin: 0; }
+
+  /* ============ Nav ============ */
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(242, 236, 228, 0.9); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid transparent; }
+  .nav.scrolled { border-bottom-color: var(--rule); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); }
+  .nav .mark { font-weight: 700; font-size: var(--t-md); color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: var(--s5); }
+  .nav li { margin: 0; }
+  .nav ul a:not(.btn) { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+  .nav ul a:not(.btn):hover { color: var(--rose); }
+  .nav .btn { padding: var(--s2) var(--s4); }
+  @media (max-width: 40rem) { .nav .hide-sm { display: none; } .nav ul { gap: var(--s4); } }
+
+  /* ============ Hero ============ */
+  .hero { display: grid; gap: var(--s7); align-items: center; padding: var(--s8) 0 var(--s9); }
+  @media (min-width: 52rem) { .hero { grid-template-columns: 1.4fr 1fr; gap: var(--s8); padding: var(--s9) 0; } }
+  .hero h1 { margin-bottom: var(--s5); }
+  .hero .lede { font-size: var(--t-md); line-height: 1.5; max-width: 34rem; margin-bottom: var(--s5); }
+  .hero .muted { max-width: 34rem; margin-bottom: var(--s6); }
+
+  /* The arch: the one curved shape on the page */
+  .portrait { margin: 0; justify-self: center; width: min(70%, 15rem); }
+  @media (min-width: 52rem) { .portrait { width: min(100%, 21rem); } }
+  .arch { position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px var(--r-sm) var(--r-sm); overflow: hidden; background: var(--rose-tint); outline: 1px solid var(--rule); outline-offset: 10px; }
+  .arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .arch .initial { position: absolute; inset: 0; display: grid; place-items: center; font-size: 6rem; font-weight: 700; color: var(--rose); }
+  .arch.has-photo .initial { display: none; }
+  .portrait figcaption { text-align: center; margin-top: var(--s5); font-size: var(--t-sm); color: var(--ink-2); }
+
+  /* ============ Sections ============ */
+  .section { padding: var(--s9) 0; border-top: 1px solid var(--rule); }
+  .section-head { margin-bottom: var(--s7); max-width: 40rem; }
+  .section-head h2 { margin-bottom: var(--s3); }
+  .section-head p { margin: 0; color: var(--ink-2); font-size: var(--t-md); line-height: 1.45; }
+
+  .panel { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-md); padding: clamp(var(--s5), 4vw, var(--s7)); }
+
+  /* ============ Projects ============ */
+  .project + .project { margin-top: var(--s6); }
+  .project h3 { margin-bottom: var(--s2); }
+  .project .stack { color: var(--ink-2); font-size: 0.95rem; margin-bottom: var(--s6); }
+  .project h4 { margin: var(--s6) 0 var(--s3); }
+  .links { display: flex; flex-wrap: wrap; gap: var(--s5); margin: var(--s6) 0 0; font-weight: 600; }
+
+  .split { display: grid; gap: var(--s6); }
+  @media (min-width: 60rem) { .split { grid-template-columns: 1fr 1fr; gap: var(--s7); align-items: start; } }
+
+  /* Pipeline diagram: static, labelled */
+  .flow { list-style: none; margin: 0 0 var(--s6); padding: var(--s5); background: var(--sand); border-radius: var(--r-md); display: grid; gap: var(--s2); counter-reset: none; }
+  .flow li { margin: 0; }
+  .flow .stage { background: var(--paper); border: 1px solid var(--rule); border-left: 3px solid var(--blue); border-radius: var(--r-sm); padding: var(--s2) var(--s3); font-size: 0.95rem; line-height: 1.35; }
+  .flow .stage b { font-weight: 600; }
+  .flow .stage span { color: var(--ink-2); }
+  .flow .stage.reject { border-left-color: var(--rose); }
+  @media (min-width: 64rem) {
+    .flow { grid-template-columns: repeat(6, 1fr); gap: var(--s3); align-items: stretch; }
+    .flow .stage { border-left-width: 1px; border-top: 3px solid var(--blue); }
+    .flow .stage span { display: block; font-size: var(--t-sm); }
+    .flow .stage.reject { grid-column: 3 / 5; border-top-color: var(--rose); }
+  }
+
+  /* Crash test: the one interactive moment */
+  .crash { background: var(--rose-tint); border-radius: var(--r-md); padding: var(--s5); }
+  .crash h4 { font-size: var(--t-md); margin-bottom: var(--s1); }
+  .crash .sub { font-size: 0.95rem; color: var(--ink-2); margin-bottom: var(--s4); }
+  .crash table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+  .crash th, .crash td { padding: var(--s2) var(--s1); text-align: right; border-bottom: 1px solid rgba(162, 110, 119, 0.3); }
+  .crash th:first-child, .crash td:first-child { text-align: left; }
+  .crash thead th { font-weight: 600; font-size: var(--t-sm); color: var(--rose); }
+  .crash tbody tr:last-child td { border-bottom: 0; }
+  .crash td.got { font-weight: 600; }
+  .crash td.ok { width: 1.5rem; color: var(--blue); font-weight: 700; }
+  .crash.running td.ok { visibility: hidden; }
+  .crash td.ok.show { visibility: visible; }
+  .crash .controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); margin-top: var(--s4); }
+  .crash .status { font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); }
+  .crash .status.killed { color: var(--rose); }
+  .crash .btn { background: var(--paper); border-color: var(--ink); }
+  .crash .btn:hover { background: var(--ink); color: var(--paper); }
+  .crash .btn[disabled] { opacity: 0.5; cursor: default; }
+
+  details.more { margin-top: var(--s6); border-top: 1px solid var(--rule); padding-top: var(--s4); }
+  details.more summary { cursor: pointer; font-weight: 600; list-style: none; display: inline-flex; align-items: center; gap: var(--s2); }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::after { content: ""; width: 0.5rem; height: 0.5rem; border-right: 2px solid var(--rose); border-bottom: 2px solid var(--rose); transform: rotate(45deg) translateY(-2px); transition: transform 0.2s; }
+  details.more[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+  details.more ul { margin-top: var(--s4); }
+
+  /* ============ Experience ============ */
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; max-width: 44rem; }
+  .timeline::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 2px; background: var(--rule); }
+  .timeline > li { position: relative; padding-left: var(--s6); margin-bottom: var(--s7); }
+  .timeline > li::marker { content: none; }
+  .timeline > li:last-child { margin-bottom: 0; }
+  .timeline > li::before { content: ""; position: absolute; left: 0; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--sand); border: 2px solid var(--blue); }
+  .timeline > li.now::before { background: var(--blue); }
+  .timeline h3 { font-size: var(--t-md); }
+  .timeline .org { font-weight: 400; color: var(--ink-2); }
+  .timeline time { display: block; font-size: var(--t-sm); color: var(--ink-2); margin: var(--s1) 0 var(--s3); }
+
+  .edu { margin-top: var(--s8); display: grid; gap: var(--s5); }
+  @media (min-width: 52rem) { .edu { grid-template-columns: 1fr 1fr; gap: var(--s6); } }
+  .edu h3 { font-size: var(--t-md); margin-bottom: var(--s2); }
+  .edu p:last-child { margin-bottom: 0; }
+
+  /* ============ Off the clock ============ */
+  .life { background: var(--sand-2); }
+  .life .section-head p { color: var(--ink-2); }
+  .life-grid { display: grid; gap: var(--s4); }
+  @media (min-width: 44rem) { .life-grid { grid-template-columns: repeat(6, 1fr); } .life-grid .wide { grid-column: span 3; } .life-grid .third { grid-column: span 2; } }
+  @media (min-width: 44rem) and (max-width: 63.99rem) { .life-grid .third { grid-column: span 3; } .life-grid .third:last-child { grid-column: span 6; } }
+  .life-card { background: var(--paper); border-radius: var(--r-md); padding: var(--s6); }
+  .life-card h3 { font-size: var(--t-md); margin-bottom: var(--s1); }
+  .life-card .role { font-size: var(--t-sm); font-weight: 600; color: var(--rose); margin-bottom: var(--s4); }
+  .life-card p:last-child { margin-bottom: 0; }
+  .life-card.blue { background: var(--blue-tint); }
+  .life-card.rose { background: var(--rose-tint); }
+
+  /* ============ Skills ============ */
+  .skills { margin: 0; display: grid; gap: var(--s4); max-width: 52rem; }
+  @media (min-width: 40rem) { .skills { grid-template-columns: 11rem 1fr; gap: var(--s4) var(--s6); } }
+  .skills dt { font-weight: 600; padding-top: var(--s1); }
+  .skills dd { margin: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--s2); list-style: none; padding: 0; margin: 0; }
+  .tags li { margin: 0; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r-sm); padding: var(--s1) var(--s3); font-size: 0.925rem; }
+
+  /* ============ Footer ============ */
+  footer { background: var(--ink); color: #E6E1DA; padding: var(--s9) 0 var(--s7); }
+  footer h2 { color: #fff; margin-bottom: var(--s4); }
+  footer p { max-width: 36rem; margin-bottom: var(--s6); }
+  footer .btn { border-color: #E6E1DA; color: #E6E1DA; }
+  footer .btn:hover { background: #E6E1DA; color: var(--ink); }
+  footer .btn.solid { background: var(--rose); border-color: var(--rose); color: #fff; }
+  footer .btn.solid:hover { background: #fff; border-color: #fff; color: var(--ink); }
+  footer :focus-visible { outline-color: #fff; }
+  footer .fine { margin: var(--s8) 0 0; font-size: var(--t-sm); color: #A4AABA; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top">Manasi Ambedkar</a>
+    <ul>
+      <li class="hide-sm"><a href="#projects">Projects</a></li>
+      <li class="hide-sm"><a href="#experience">Experience</a></li>
+      <li class="hide-sm"><a href="#life">Off the clock</a></li>
+      <li><a class="btn solid" href="resume.pdf">Resume</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <h1>Hi, I'm Manasi.</h1>
+      <p class="lede">I build data pipelines and make sure the numbers in them can be trusted.</p>
+      <p class="muted">Data Science at UW-Madison, graduating May 2027. Data engineering intern at West Bend Insurance. Looking for full-time roles in data engineering, data science, and applied AI starting summer 2027.</p>
+      <ul class="row">
+        <li><a class="btn solid" href="#projects">View projects</a></li>
+        <li><a class="btn" href="https://github.com/manambedkar">GitHub</a></li>
+        <li><a class="btn" href="https://www.linkedin.com/in/manasi-ambedkar/">LinkedIn</a></li>
+        <li><a class="btn" href="mailto:mambedkar@wisc.edu">Email</a></li>
+      </ul>
+    </div>
+    <figure class="portrait">
+      <div class="arch">
+        <img src="me.jpg" alt="Manasi Ambedkar" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()">
+        <span class="initial" aria-hidden="true">M</span>
+      </div>
+      <figcaption>Madison, Wisconsin</figcaption>
+    </figure>
+  </header>
+</div>
+
+<main id="main">
+  <section class="section" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="projects-h">Projects</h2>
+        <p>Things I built to see how real data systems hold up, and then tried to break.</p>
+      </div>
+
+      <article class="project panel" id="pipeline">
+        <h3>Real-time e-commerce order pipeline</h3>
+        <p class="stack">Redpanda (Kafka API), PySpark Structured Streaming, Airflow, DuckDB, Docker, pytest, GitHub Actions</p>
+
+        <ol class="flow" aria-label="How an order moves through the pipeline">
+          <li class="stage"><b>Orders</b> <span>with bad data on purpose</span></li>
+          <li class="stage"><b>Redpanda</b> <span>Kafka-compatible stream</span></li>
+          <li class="stage"><b>Spark</b> <span>validates, dedupes, casts</span></li>
+          <li class="stage"><b>Parquet</b> <span>raw and clean layers</span></li>
+          <li class="stage"><b>Airflow</b> <span>checks, compaction, aggregates</span></li>
+          <li class="stage"><b>DuckDB</b> <span>queries</span></li>
+          <li class="stage reject"><b>Dead-letter topic</b> <span>bad records leave Spark here, each with a reason</span></li>
+        </ol>
+
+        <div class="split">
+          <div>
+            <p>Simulated orders stream in with problems built in: duplicates, late events, missing fields, and broken JSON. Spark checks every record, sends rejects to a dead-letter topic with a reason, and writes clean data to partitioned Parquet. Airflow runs quality checks, compacts small files, and builds daily aggregates. The whole thing starts with one <code>docker compose up</code>.</p>
+            <h4>Results</h4>
+            <ul>
+              <li>Recovered from a forced crash with every count matching, and none of the <span class="num">1,798</span> duplicates reached the clean layer.</li>
+              <li>Tagged each of <span class="num">2,255</span> bad records as a parse error, missing field, bad amount, or bad timestamp.</li>
+              <li>Merged <span class="num">1,145</span> small Parquet files into <span class="num">21</span>, cutting a revenue query from <span class="num">0.197 s</span> to <span class="num">0.014 s</span>.</li>
+            </ul>
+          </div>
+
+          <aside class="crash" id="crash" aria-labelledby="crash-h">
+            <h4 id="crash-h">The crash test</h4>
+            <p class="sub">60,000 events. Spark force-killed 75 seconds in, then restarted.</p>
+            <table>
+              <thead><tr><th scope="col">Check</th><th scope="col">Expected</th><th scope="col">After restart</th><th scope="col"><span class="sr">Result</span></th></tr></thead>
+              <tbody>
+                <tr><td>Raw events</td><td>60,000</td><td class="got" data-end="60000">60,000</td><td class="ok">✓<span class="sr"> matches</span></td></tr>
+                <tr><td>Clean orders</td><td>55,947</td><td class="got" data-end="55947">55,947</td><td class="ok">✓<span class="sr"> matches</span></td></tr>
+                <tr><td>Duplicates through</td><td>0</td><td class="got" data-end="0">0</td><td class="ok">✓<span class="sr"> matches</span></td></tr>
+                <tr><td>Quarantined</td><td>2,255</td><td class="got" data-end="2255">2,255</td><td class="ok">✓<span class="sr"> matches</span></td></tr>
+              </tbody>
+            </table>
+            <div class="controls">
+              <button class="btn" type="button" id="replay">Replay the crash test</button>
+              <span class="status" id="status" aria-live="polite">All counts match</span>
+            </div>
+          </aside>
+        </div>
+
+        <details class="more">
+          <summary>Decisions I'd defend in an interview</summary>
+          <ul>
+            <li>Parse every field as text first, then validate and cast, so a value like "N/A" in an amount gets rejected with a reason instead of silently turning a whole record into nulls.</li>
+            <li>A 2-hour watermark keeps events that arrive up to an hour late while keeping deduplication memory bounded. The trade-off: a duplicate arriving after that window wouldn't be caught.</li>
+            <li>Quality checks gate compaction and aggregates, so bad data stops the run instead of reaching a report.</li>
+            <li>Compaction writes a copy instead of deleting Spark's files, because deleting them would corrupt Spark's commit log.</li>
+          </ul>
+        </details>
+
+        <p class="links">
+          <a href="https://github.com/manambedkar/ecommerce-etl-pipeline#readme">Read the full write-up</a>
+          <a href="https://github.com/manambedkar/ecommerce-etl-pipeline">View the code</a>
+        </p>
+      </article>
+
+      <article class="project panel" id="ai-platform">
+        <h3>AI-powered financial customer intelligence platform</h3>
+        <p class="stack">Python, scikit-learn, FAISS, Chroma, Anthropic API, Streamlit</p>
+        <div class="measure">
+          <p>An analytics platform over 50,000+ financial transactions that helps marketing, retention, and risk teams understand customers, and lets non-technical people ask questions in plain English.</p>
+          <h4>Results</h4>
+          <ul>
+            <li>Grouped <span class="num">10,000+</span> customers into 5 segments with K-means, using 15+ engineered spending and transaction features.</li>
+            <li>Built a retrieval-augmented assistant over <span class="num">13,000+</span> customer profiles that answers with data-backed recommendations, at 86%+ validated retrieval accuracy.</li>
+            <li>Designed a 3-page Streamlit dashboard showing transaction trends, segments, and risk indicators.</li>
+          </ul>
+        </div>
+        <!-- TODO: once the code is pushed, add:
+        <p class="links"><a href="https://github.com/manambedkar/financial-customer-intelligence">View the code</a></p>
+        -->
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="experience-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="experience-h">Experience</h2>
+        <p>Where I've worked with real data and real teams.</p>
+      </div>
+      <ol class="timeline">
+        <li class="now">
+          <h3>Data Engineering Intern <span class="org">at West Bend Insurance</span></h3>
+          <time>May 2026 to present</time>
+          <ul>
+            <li>Owned 20+ reference data stories end to end, through DEV, QA, and production deployment.</li>
+            <li>Debugged a production routing table that controls path and naming for downstream tables, fixing an issue that affected every policy extract in the commercial lines portfolio.</li>
+            <li>Presented the squad's Q3 data-quality roadmap to a 30+ person department at PI Planning; data quality improved 9% that quarter.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Career Curriculum Intern <span class="org">at SuccessWorks, UW-Madison</span></h3>
+          <time>Aug 2025 to May 2026</time>
+          <ul>
+            <li>Built and maintained datasets from 3 sources (23,000+ records) to analyze student engagement.</li>
+            <li>Designed 20 dashboards and reporting tools; the team adopted 6.</li>
+          </ul>
+        </li>
+        <li>
+          <h3>Emerging Leaders for College Students <span class="org">at Microsoft</span></h3>
+          <time>Jul to Sep 2025</time>
+          <ul>
+            <li>Selected from 150+ students nationwide for workshops on cloud security and threat analysis, with mentorship from Microsoft Security professionals.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="edu">
+        <div class="panel">
+          <h3>University of Wisconsin-Madison</h3>
+          <p class="muted">BS in Data Science, May 2027. Certificate in Business &amp; Entrepreneurship. Dean's List, Fall 2024 and Spring 2025.</p>
+          <p>Coursework includes Introduction to AI, Data Science Modeling I and II, Data Science Programming II, and Linear Algebra and Differential Equations.</p>
+        </div>
+        <div class="panel">
+          <h3>Where I started</h3>
+          <p class="muted">College of Engineering &amp; Applied Science, University of Wisconsin-Milwaukee. Dean's List, Fall 2023 and Spring 2024.</p>
+          <p>I started in engineering at Milwaukee before transferring to Madison for data science.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section life" id="life" aria-labelledby="life-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="life-h">Off the clock</h2>
+        <p>The other half of me, and where I learned to lead people, not just pipelines.</p>
+      </div>
+      <div class="life-grid">
+        <article class="life-card blue wide">
+          <h3>Notion@UW-Madison</h3>
+          <p class="role">President, Sep 2025 to present</p>
+          <p>I lead a 100+ member student community. I started as outreach lead in March 2025, running our Instagram and helping with the newsletter, and became president that September. Along the way I automated our member reporting with Python and APIs.</p>
+        </article>
+        <article class="life-card rose wide">
+          <h3>VIVID Dance Crew</h3>
+          <p class="role">Production Manager, Oct 2024 to Aug 2026</p>
+          <p>I co-led a 10-person team behind every photo and video the crew put out: performances, rehearsals, and events.</p>
+        </article>
+        <article class="life-card third">
+          <h3>The Vault</h3>
+          <p class="role">Archives &amp; Web Committee, 2025</p>
+          <p>I filmed and edited content for UW's student fashion org, including fashion events and brand interviews.</p>
+        </article>
+        <article class="life-card third">
+          <h3>Four languages</h3>
+          <p class="role">What I speak</p>
+          <p>English, Hindi, Marathi, and Italian.</p>
+        </article>
+        <article class="life-card third">
+          <h3>Behind the camera</h3>
+          <p class="role">Photo and video</p>
+          <p>If there's an event, I'm probably the one holding the camera, whether it's the dance crew, the fashion org, or the Notion club.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="skills-h">Skills</h2></div>
+      <dl class="skills">
+        <dt>Languages</dt>
+        <dd><ul class="tags"><li>Python</li><li>SQL</li><li>Java</li><li>R</li><li>JavaScript</li></ul></dd>
+        <dt>Data engineering</dt>
+        <dd><ul class="tags"><li>Snowflake</li><li>Databricks</li><li>Spark / PySpark</li><li>Kafka / Redpanda</li><li>Airflow</li><li>Azure Data Factory</li><li>SQL Server</li><li>DuckDB</li></ul></dd>
+        <dt>Cloud and tooling</dt>
+        <dd><ul class="tags"><li>Azure</li><li>AWS</li><li>Docker</li><li>Git</li><li>GitHub Actions</li><li>Azure DevOps</li><li>Control-M</li></ul></dd>
+        <dt>ML and AI</dt>
+        <dd><ul class="tags"><li>scikit-learn</li><li>RAG</li><li>FAISS</li><li>Chroma</li><li>Anthropic API</li><li>Prompt engineering</li></ul></dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>I'm looking for full-time data roles starting summer 2027, and I'm always happy to connect with fellow Badgers and anyone building interesting things with data.</p>
+    <ul class="row">
+      <li><a class="btn solid" href="mailto:mambedkar@wisc.edu">mambedkar@wisc.edu</a></li>
+      <li><a class="btn" href="https://www.linkedin.com/in/manasi-ambedkar/">LinkedIn</a></li>
+      <li><a class="btn" href="https://github.com/manambedkar">GitHub</a></li>
+      <li><a class="btn" href="resume.pdf">Resume (PDF)</a></li>
+    </ul>
+    <p class="fine">Manasi Ambedkar, Madison, Wisconsin</p>
+  </div>
+</footer>
+
+<script>
+  // Nav gets a hairline once the page scrolls
+  const nav = document.querySelector('.nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Replay the crash test: stream, kill at 75 s, restart from checkpoint, reconcile
+  const crash = document.getElementById('crash');
+  const btn = document.getElementById('replay');
+  const status = document.getElementById('status');
+  const cells = [...crash.querySelectorAll('td.got')];
+  const checks = [...crash.querySelectorAll('td.ok')];
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const ends = cells.map(c => +c.dataset.end);
+  const set = f => cells.forEach((c, i) => c.textContent = fmt(ends[i] * f));
+  const tween = (from, to, ms) => new Promise(done => {
+    const t0 = performance.now();
+    const step = now => {
+      const p = Math.min((now - t0) / ms, 1);
+      set(from + (to - from) * (1 - Math.pow(1 - p, 2)));
+      p < 1 ? requestAnimationFrame(step) : done();
+    };
+    requestAnimationFrame(step);
+  });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  btn.addEventListener('click', async () => {
+    if (reduce) { status.textContent = 'All counts match'; return; }
+    btn.disabled = true;
+    crash.classList.add('running');
+    checks.forEach(c => c.classList.remove('show'));
+    status.className = 'status';
+    status.textContent = 'Streaming orders';
+    set(0);
+    await tween(0, 0.42, 1400);
+    status.textContent = 'Spark killed at 75 s';
+    status.classList.add('killed');
+    await wait(900);
+    status.classList.remove('killed');
+    status.textContent = 'Restarting from checkpoint';
+    await wait(700);
+    await tween(0.42, 1, 1300);
+    for (const c of checks) { c.classList.add('show'); await wait(180); }
+    crash.classList.remove('running');
+    status.textContent = 'All counts match';
+    btn.disabled = false;
+  });
+</script>
+</body>
+</html>
